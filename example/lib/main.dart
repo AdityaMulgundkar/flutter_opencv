@@ -213,6 +213,17 @@ class _MyAppState extends State<MyApp> {
           res = await ImgProc.grabCut(await file.readAsBytes(),
               px: 0, py: 0, qx: 400, qy: 400, itercount: 1);
           break;
+        case 'cannyEdgeDetection':
+          res = await ImgProc.cvtColor(await file.readAsBytes(), 6);
+          res = await ImgProc.gaussianBlur(await res, [5, 5], 0);
+          res = await ImgProc.canny(await res, 50, 200);
+          break;
+        case 'sketchEffect':
+          res = await ImgProc.cvtColor(await file.readAsBytes(), 6);
+          res = await ImgProc.medianBlur(await res, 5);
+          res = await ImgProc.adaptiveThreshold(await res, 255,
+              ImgProc.adaptiveThreshMeanC, ImgProc.threshBinary, 11, 2);
+          break;
         default:
           print("No function selected");
           break;
@@ -296,7 +307,9 @@ class _MyAppState extends State<MyApp> {
                       'houghLinesProbabilistic',
                       'houghCircles',
                       'warpPerspectiveTransform',
-                      'grabCut'
+                      'grabCut',
+                      'cannyEdgeDetection',
+                      'sketchEffect'
                     ].map<DropdownMenuItem<String>>((String value) {
                       return DropdownMenuItem<String>(
                         value: value,
